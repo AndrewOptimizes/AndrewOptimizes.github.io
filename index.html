@@ -33,7 +33,7 @@ button.row:hover,button.row.pv{background:var(--hov)}
 .row .n,.row .s{font-size:13px;color:var(--dim)}
 .row.on{font-weight:500}.row.on .s{color:var(--ink)}
 .row.mute .t{color:var(--dim)}
-.label{margin-top:24px;view-transition-name:label}
+.label{margin-top:24px;min-height:240px;view-transition-name:label}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
 .tags li{border:1.5px solid var(--line);padding:2px 9px;font-size:14px}
 .one{font-size:18px;margin:12px 0 6px}
@@ -42,24 +42,25 @@ button.row:hover,button.row.pv{background:var(--hov)}
 .chip{font-weight:500;padding:2px 9px;background:var(--ink);color:var(--bg)}
 .chip.next{background:none;color:var(--ink);border:1.5px dashed var(--line)}
 a{color:inherit;font-weight:500;text-decoration-thickness:2px;text-underline-offset:4px}
-.st small{font-size:14px;color:var(--dim)}
+.repo{display:inline-block;background:var(--ink);color:var(--bg);padding:8px 14px;text-decoration:none;min-height:44px;line-height:28px}
+.repo:hover{background:#ffd400;color:#111}
 .tog{margin-top:16px;padding:10px 0 4px;background:none;border:0;border-bottom:2px solid var(--line);border-radius:0;color:inherit;font:500 15px "Schibsted Grotesk",sans-serif;cursor:pointer}
 button:focus-visible,a:focus-visible{outline:3px solid #ffd400;outline-offset:2px;box-shadow:0 0 0 5px #111}
 .termsec{max-width:1240px;margin:0 auto;padding:22px clamp(18px,3vw,40px) 40px;border-top:2px solid var(--line)}
 .termsec[hidden]{display:none}
 .termsec h2{font:500 14px "Schibsted Grotesk",sans-serif;color:var(--dim);margin:0 0 8px}
-.term{margin:0;background:#111;color:#eee;font:13px/1.55 ui-monospace,"SF Mono",Menlo,Consolas,monospace;padding:14px 16px;min-height:220px;max-height:440px;overflow:auto;white-space:pre;border:1px solid light-dark(#111,#3a3a3a)}
+.term{margin:0;background:#111;color:#eee;font:13px/1.55 ui-monospace,"SF Mono",Menlo,Consolas,monospace;padding:14px 16px;height:380px;overflow:auto;white-space:pre;border:1px solid light-dark(#111,#3a3a3a)}
 .term .p{color:#ffd400}
 .cur{display:inline-block;width:8px;height:15px;background:#eee;vertical-align:-3px;animation:blink 1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
-.pick{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.pick{display:flex;flex-wrap:wrap;align-content:flex-start;gap:8px;margin-top:12px;min-height:148px}
 .pick button{min-height:44px;font:13px ui-monospace,"SF Mono",Menlo,monospace;background:var(--bg);color:var(--ink);border:1.5px solid var(--line);border-radius:0;padding:6px 11px;cursor:pointer}
 .pick button:hover{background:#ffd400;color:#111}
 .pick button:disabled{opacity:.4;cursor:default;background:var(--bg);color:var(--ink)}
 .pick .clr{border-style:dashed}
 .rec{font-size:13px;color:var(--dim);margin:10px 0 0}
 ::view-transition-old(label),::view-transition-new(label){animation-duration:.25s}
-@media(max-width:720px){.page{grid-template-columns:minmax(0,1fr)}.row{font-size:16px}}
+@media(max-width:720px){.page{grid-template-columns:minmax(0,1fr)}.row{font-size:16px}.label{min-height:0}.pick{min-height:0}.term{height:320px}}
 @media(prefers-reduced-motion:reduce){.bar i{transition:none}.cur{animation:none}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none}}
 </style>
 </head>
@@ -120,7 +121,7 @@ const W = [
  {n:"06", name:"Project 6", short:"Project 6", s:"todo"}
 ];
 
-const word = {done:"On view", next:"In the studio", todo:"Forthcoming"};
+const word = {done:"On view", next:"In progress", todo:"Forthcoming"};
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const mouse = matchMedia("(hover: hover) and (pointer: fine)").matches;
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -128,18 +129,19 @@ const $ = id => document.getElementById(id);
 const strip = $("strip"), idx = $("idx"), label = $("label"), sec = $("termsec"), term = $("term"), pick = $("pick");
 
 strip.innerHTML = W.map(w => `<li class="${w.s}"><span class="bar"><i></i></span><span class="lw"><span class="lb">${esc(w.short)}</span></span></li>`).join("");
-idx.innerHTML = W.map((w, i) => w.s === "todo"
- ? `<div class="row mute"><span class="n">${w.n}</span><span class="t">${esc(w.name)}</span><span class="s">${word[w.s]}</span><span></span></div>`
- : `<button class="row" data-i="${i}"><span class="n">${w.n}</span><span class="t">${esc(w.name)}</span><span class="s">${word[w.s]}</span><span class="a" aria-hidden="true">→</span></button>`).join("");
+// Finished works are buttons ("Click to view" / "Viewing"); the rest are plain rows with their status word.
+idx.innerHTML = W.map((w, i) => w.s !== "done"
+ ? `<div class="row${w.s === "todo" ? " mute" : ""}"><span class="n">${w.n}</span><span class="t">${esc(w.name)}</span><span class="s">${word[w.s]}</span><span></span></div>`
+ : `<button class="row" data-i="${i}"><span class="n">${w.n}</span><span class="t">${esc(w.name)}</span><span class="s">Click to view</span><span class="a" aria-hidden="true">→</span></button>`).join("");
 
-let pinned = 2, shown = -1, open = false;
+let pinned = -1, shown = -1, open = false, termFor = -1;
 const T = W.map(() => ({log:[], typing:null, busy:false, added:false}));
 
 function lines(w, text) {
  return text.split("\n").map((l, k) => `<span class="p">${esc(k && w.cont ? w.cont : w.prompt)}</span> ${esc(l)}`).join("\n");
 }
 function drawTerm() {
- const w = W[shown], t = T[shown];
+ const w = W[termFor], t = T[termFor];
  if (!w || !w.cmds) return;
  const typing = t.typing === null ? `<span class="p">${esc(w.prompt)}</span> ` : lines(w, t.typing);
  term.innerHTML = t.log.join("\n") + (t.log.length ? "\n" : "") + typing + `<span class="cur"></span>`;
@@ -159,8 +161,8 @@ function run(i, c) {
   if (c.adds) t.added = true;
   let k = 0;
   const step = () => {
-   if (k >= out.length) { t.busy = false; if (shown === i) drawTerm(); return; }
-   t.log.push(esc(out[k++])); if (shown === i) drawTerm();
+   if (k >= out.length) { t.busy = false; if (termFor === i) drawTerm(); return; }
+   t.log.push(esc(out[k++])); if (termFor === i) drawTerm();
    calm ? step() : setTimeout(step, out.length > 12 ? 35 : 90);
   };
   step();
@@ -170,7 +172,7 @@ function run(i, c) {
  let n = 0;
  const type = () => {
   n = Math.min(c.c.length, n + per); t.typing = c.c.slice(0, n);
-  if (shown === i) drawTerm();
+  if (termFor === i) drawTerm();
   n < c.c.length ? setTimeout(type, 28) : setTimeout(finish, 250);
  };
  type();
@@ -178,50 +180,73 @@ function run(i, c) {
 function clearTerm(i) { const t = T[i]; if (t.busy) return; t.log = []; t.added = false; drawTerm(); }
 
 function drawLabel(i) {
+ if (i < 0) { label.innerHTML = ""; return; }
  const w = W[i];
  label.innerHTML = `
   ${w.tags ? `<ul class="tags">${w.tags.map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}
   <p class="one">${esc(w.one || "")}</p>
   ${w.note ? `<p class="note">${esc(w.note)}</p>` : ""}
-  <div class="st"><span class="chip ${w.s}">${word[w.s]}</span>${w.url ? `<a href="${esc(w.url)}">Repo and README</a>` : "<small>No repo yet</small>"}</div>
+  ${w.url ? `<div class="st"><a class="repo" href="${esc(w.url)}" target="_blank" rel="noopener">Repo and README ↗</a></div>` : ""}
   ${w.cmds ? `<button class="tog" id="tog" aria-expanded="${open}" aria-controls="termsec">${open ? "Hide the terminal ▴" : "Try it in the terminal ▾"}</button>` : ""}`;
  const tog = $("tog");
- if (tog) tog.onclick = () => { open = !open; drawLabel(shown); drawSec(); };
+ if (tog) tog.onclick = () => { open = !open; drawLabel(shown); drawSec(); hold(); };
 }
+// The terminal follows the work on view; it keeps the last one when nothing is on view,
+// so the section never jumps in height while the mouse moves over the index.
 function drawSec() {
- const w = W[shown];
- sec.hidden = !(open && w.cmds);
+ if (shown >= 0 && W[shown].cmds) termFor = shown;
+ sec.hidden = !(open && termFor >= 0);
  if (sec.hidden) return;
+ const w = W[termFor];
  $("termtitle").textContent = w.name;
  pick.innerHTML = w.cmds.map((c, k) => `<button data-c="${k}">${esc(c.b)}</button>`).join("") + `<button class="clr" data-clear="1">clear</button>`;
- pick.querySelectorAll("button").forEach(b => b.onclick = () => b.dataset.clear ? clearTerm(shown) : run(shown, w.cmds[+b.dataset.c]));
+ const i = termFor;
+ pick.querySelectorAll("button").forEach(b => b.onclick = () => b.dataset.clear ? clearTerm(i) : run(i, w.cmds[+b.dataset.c]));
  drawTerm();
- const t = T[shown];
- if (!t.log.length && !t.busy) run(shown, w.cmds[0]);
+ const t = T[i];
+ if (!t.log.length && !t.busy) run(i, w.cmds[0]);
 }
-function show(i) {
+function show(i, animate) {
  if (i === shown) return;
- const swap = () => { shown = i; drawLabel(i); drawSec(); };
- if (shown < 0 || calm || !document.startViewTransition || document.hidden) { swap(); return; }
+ const swap = () => { shown = i; mark(); drawLabel(i); drawSec(); hold(); };
+ if (!animate || shown < 0 || i < 0 || calm || !document.startViewTransition || document.hidden) { swap(); return; }
  document.startViewTransition(swap).ready.catch(() => {});
 }
+// With a mouse, the label and the terminal's buttons only ever grow while you browse, never
+// shrink, so the rows under the pointer never move and the hover can't flicker back and forth.
+const tall = {label:0, pick:0};
+function hold() {
+ if (!mouse) return;
+ for (const [k, el] of [["label", label], ["pick", pick]]) {
+  el.style.minHeight = "";
+  tall[k] = Math.max(tall[k], el.offsetHeight);
+  el.style.minHeight = tall[k] + "px";
+ }
+}
+addEventListener("resize", () => { tall.label = tall.pick = 0; hold(); });
+// The row on view says "Viewing"; the other finished works say "Click to view".
 function mark() {
  idx.querySelectorAll("button.row").forEach(b => {
-  const on = +b.dataset.i === pinned;
+  const on = +b.dataset.i === shown;
   b.classList.toggle("on", on);
-  b.setAttribute("aria-pressed", on);
+  b.setAttribute("aria-pressed", +b.dataset.i === pinned);
+  b.querySelector(".s").textContent = on ? "Viewing" : "Click to view";
   b.querySelector(".a").textContent = on ? "↓" : "→";
  });
 }
 idx.querySelectorAll("button.row").forEach(b => {
- const i = +b.dataset.i;
- b.onclick = () => { pinned = i; mark(); show(i); };
- if (mouse) {
-  b.onmouseenter = () => { b.classList.add("pv"); show(i); };
-  b.onmouseleave = () => { b.classList.remove("pv"); show(pinned); };
- }
+ b.onclick = () => { pinned = +b.dataset.i; show(pinned, true); mark(); };
 });
-mark(); show(2);
+// Hover is read from the whole index, not row by row: moving from one row to the next
+// swaps straight to the new work, with no flash back to the clicked one in between.
+if (mouse) {
+ idx.addEventListener("mouseover", e => {
+  const b = e.target.closest("button.row");
+  show(b ? +b.dataset.i : pinned, false);
+ });
+ idx.addEventListener("mouseleave", () => show(pinned, false));
+}
+mark();
 const fill = () => strip.querySelectorAll(".done .bar i").forEach(x => x.style.width = "100%");
 calm ? fill() : setTimeout(fill, 300);
 }
