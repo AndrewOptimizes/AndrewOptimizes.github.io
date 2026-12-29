@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learning projects portfolio</title>
+<meta name="claude:search" content="A one-page portfolio of beginner Python and SQL projects, set like an exhibition poster: a yellow block with a name, a one-line intro and a slanted six-part progress strip, an index of works with status words, and a wall label with skill tags, a repo link and a terminal that replays real recorded runs when a command is picked. Similar to a museum exhibition poster or a developer portfolio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@900&family=Schibsted+Grotesk:wght@400;500&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141414);--ink:light-dark(#111111,#f0f0f0);--dim:light-dark(#555555,#a8a8a8);--hov:light-dark(#f4f4f4,#202020);--line:light-dark(#111111,#f0f0f0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{background:var(--bg);color:var(--ink)}
+body{margin:0;font:16px/1.5 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+.page{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+.poster{background:#ffd400;color:#111;padding:clamp(22px,4vw,48px) clamp(18px,3vw,40px) 24px}
+h1{font:900 clamp(64px,10vw,132px)/.84 "Big Shoulders Display","Arial Narrow",sans-serif;text-transform:uppercase;margin:0}
+.intro{font-size:clamp(16px,1.6vw,19px);line-height:1.35;margin:18px 0 0;max-width:24ch}
+.strip{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin:32px 0 0;padding:0 0 0 16px;list-style:none}
+.strip li{padding-right:8px}
+.bar{display:block;height:18px;border:1.5px solid #111;transform:skewX(-30deg);position:relative;overflow:hidden}
+.bar i{position:absolute;inset:0 auto 0 0;width:0;background:#111;transition:width .8s ease-out}
+.next .bar{border-style:dashed}.todo .bar{border-color:rgba(17,17,17,.3)}
+.lw{display:block;position:relative;height:96px}
+.lb{position:absolute;right:calc(50% + 8px);top:-2px;line-height:14px;transform-origin:100% 50%;transform:rotate(-60deg);font-size:13px;white-space:nowrap}
+.todo .lb{color:rgba(17,17,17,.62)}
+.side{padding:clamp(22px,4vw,48px) clamp(18px,3vw,40px) 24px}
+.idx{border-bottom:1px solid var(--line)}
+.row{display:grid;grid-template-columns:30px minmax(0,1fr) auto 20px;gap:10px;align-items:baseline;width:100%;padding:11px 6px;border:0;border-top:1px solid var(--line);background:none;color:inherit;font:inherit;font-size:17px;text-align:left;border-radius:0}
+button.row{cursor:pointer}
+button.row:hover,button.row.pv{background:var(--hov)}
+.row .n,.row .s{font-size:13px;color:var(--dim)}
+.row.on{font-weight:500}.row.on .s{color:var(--ink)}
+.row.mute .t{color:var(--dim)}
+.label{margin-top:24px;view-transition-name:label}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.tags li{border:1.5px solid var(--line);padding:2px 9px;font-size:14px}
+.one{font-size:18px;margin:12px 0 6px}
+.note{font-size:14px;color:var(--dim);margin:0 0 10px}
+.st{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:15px}
+.chip{font-weight:500;padding:2px 9px;background:var(--ink);color:var(--bg)}
+.chip.next{background:none;color:var(--ink);border:1.5px dashed var(--line)}
+a{color:inherit;font-weight:500;text-decoration-thickness:2px;text-underline-offset:4px}
+.st small{font-size:14px;color:var(--dim)}
+.tog{margin-top:16px;padding:10px 0 4px;background:none;border:0;border-bottom:2px solid var(--line);border-radius:0;color:inherit;font:500 15px "Schibsted Grotesk",sans-serif;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid #ffd400;outline-offset:2px;box-shadow:0 0 0 5px #111}
+.termsec{max-width:1240px;margin:0 auto;padding:22px clamp(18px,3vw,40px) 40px;border-top:2px solid var(--line)}
+.termsec[hidden]{display:none}
+.termsec h2{font:500 14px "Schibsted Grotesk",sans-serif;color:var(--dim);margin:0 0 8px}
+.term{margin:0;background:#111;color:#eee;font:13px/1.55 ui-monospace,"SF Mono",Menlo,Consolas,monospace;padding:14px 16px;min-height:220px;max-height:440px;overflow:auto;white-space:pre;border:1px solid light-dark(#111,#3a3a3a)}
+.term .p{color:#ffd400}
+.cur{display:inline-block;width:8px;height:15px;background:#eee;vertical-align:-3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.pick button{min-height:44px;font:13px ui-monospace,"SF Mono",Menlo,monospace;background:var(--bg);color:var(--ink);border:1.5px solid var(--line);border-radius:0;padding:6px 11px;cursor:pointer}
+.pick button:hover{background:#ffd400;color:#111}
+.pick button:disabled{opacity:.4;cursor:default;background:var(--bg);color:var(--ink)}
+.pick .clr{border-style:dashed}
+.rec{font-size:13px;color:var(--dim);margin:10px 0 0}
+::view-transition-old(label),::view-transition-new(label){animation-duration:.25s}
+@media(max-width:720px){.page{grid-template-columns:minmax(0,1fr)}.row{font-size:16px}}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}.cur{animation:none}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none}}
+</style>
+</head>
+<body>
+<main>
+<div class="page">
+ <section class="poster" aria-label="Introduction and progress">
+  <h1>Andrew<br>Liu</h1>
+  <p class="intro">From Salesforce consultant to Forward Deployed Engineer.</p>
+  <ol class="strip" id="strip" aria-label="Progress: 3 of 6 projects finished"></ol>
+ </section>
+ <section class="side" aria-label="Works">
+  <div class="idx" id="idx"></div>
+  <div class="label" id="label" aria-live="polite"></div>
+ </section>
+</div>
+<section class="termsec" id="termsec" hidden aria-label="Terminal">
+ <h2 id="termtitle"></h2>
+ <pre class="term" id="term" tabindex="0"></pre>
+ <div class="pick" id="pick"></div>
+ <p class="rec">Outputs recorded from real runs.</p>
+</section>
+</main>
+<script>
+{
+// Edit this list to update the page. s: "done", "next" or "todo".
+// cmds: preset terminal commands; o = real recorded output lines.
+const LIST6 = ["#1 2026-12-12 groceries $12.50 (bread and milk)","#2 2026-12-20 movies $25.00 (Movie - Dune)","#3 2026-12-31 books $6.66 (fiction novels)","#4 2026-12-03 snacks $3.25","#5 2026-12-15 books $9.99 (comic)","#6 2026-12-10 soda $0.33"];
+const SQL = [{"query": "SELECT agencies.agency_name, count(*) AS total_requests\nFROM agencies\nJOIN requests ON agencies.agency = requests.agency\nGROUP BY agencies.agency_name\nORDER BY total_requests DESC;", "out": ["                    agency_name                     | total_requests", "----------------------------------------------------+----------------", " New York City Police Department                    |          48309", " Department of Housing Preservation and Development |          26131", " Department of Sanitation                           |           8315", " Department of Transportation                       |           6690", " Department of Environmental Protection             |           5291", " Department of Homeless Services                    |           3082", " Department of Buildings                            |           2982", " Department of Parks and Recreation                 |           2584", " Department of Health and Mental Hygiene            |           2507", " Taxi and Limousine Commission                      |           1047", " Department of Consumer and Worker Protection       |            638", " Office of the Sheriff                              |            114", " Economic Development Corporation                   |             94", " Office of Technology and Innovation                |              9", "(14 rows)"]}, {"query": "WITH open_requests AS (\n    SELECT agency, count(*) as still_open\n    FROM requests\n    WHERE closed_date IS NULL\n    GROUP BY agency\n)\nSELECT agencies.agency_name, open_requests.still_open\nFROM open_requests\nJOIN agencies ON open_requests.agency = agencies.agency\nORDER BY open_requests.still_open DESC;", "out": ["                    agency_name                     | still_open", "----------------------------------------------------+------------", " Department of Housing Preservation and Development |       5765", " Department of Parks and Recreation                 |       1298", " Department of Health and Mental Hygiene            |       1075", " Taxi and Limousine Commission                      |        874", " Department of Transportation                       |        784", " Department of Environmental Protection             |        217", " Department of Sanitation                           |        184", " Department of Consumer and Worker Protection       |        161", " Economic Development Corporation                   |         94", " Office of the Sheriff                              |         82", " New York City Police Department                    |          4", "(11 rows)"]}, {"query": "SELECT borough, count(*) as total_requests\nFROM requests\nWHERE borough <> 'Unspecified'\nGROUP BY borough\nORDER BY total_requests DESC;", "out": ["    borough    | total_requests", "---------------+----------------", " BROOKLYN      |          34139", " QUEENS        |          25495", " MANHATTAN     |          23458", " BRONX         |          20942", " STATEN ISLAND |           3651", "(5 rows)"]}, {"query": "SELECT complaint_type , count(*) as total_requests\nFROM requests\nGROUP BY complaint_type\nORDER BY total_requests DESC\nLIMIT 10;", "out": ["     complaint_type      | total_requests", "-------------------------+----------------", " Illegal Parking         |          19650", " Noise - Residential     |          10418", " HEAT/HOT WATER          |           9329", " Blocked Driveway        |           5740", " UNSANITARY CONDITION    |           4029", " Noise - Street/Sidewalk |           3937", " Noise                   |           2232", " PLUMBING                |           2144", " Abandoned Vehicle       |           2111", " Street Condition        |           1902", "(10 rows)"]}, {"query": "WITH agency_totals AS (\n        SELECT agency , count(*) as total_requests\n        FROM requests\n        GROUP BY agency\n        )\nSELECT round(avg(total_requests)) as avg_per_agency\nFROM agency_totals;", "out": [" avg_per_agency", "----------------", "           7700", "(1 row)"]}, {"query": "WITH daily AS (\n    SELECT created_date::date AS day, count(*) AS total_requests\n    FROM requests\n    GROUP by day\n)\nSELECT\n    day,\n    total_requests,\n    LAG(total_requests) OVER (ORDER BY day) AS previous_day,\n    total_requests - LAG(total_requests) OVER (ORDER BY day) AS change\nFROM daily\nORDER BY day;", "out": ["    day     | total_requests | previous_day | change", "------------+----------------+--------------+--------", " 2026-11-01 |          10613 |              |", " 2026-11-02 |          11809 |        10613 |   1196", " 2026-11-03 |          10033 |        11809 |  -1776", " 2026-11-04 |          10922 |        10033 |    889", " 2026-11-05 |          10556 |        10922 |   -366", " 2026-11-06 |           9621 |        10556 |   -935", " 2026-11-07 |           9217 |         9621 |   -404", " 2026-11-08 |          10051 |         9217 |    834", " 2026-11-09 |          12829 |        10051 |   2778", " 2026-11-10 |          12142 |        12829 |   -687", "(10 rows)"]}, {"query": "WITH agency_totals AS (\n    SELECT agency, count(*) AS total_requests\n    FROM requests\n    GROUP BY agency\n),\nrunning AS (\n    SELECT agency, total_requests,\n        sum(total_requests) OVER (ORDER BY total_requests DESC) AS running_total,\n        sum(total_requests) OVER () AS all_requests\n    FROM agency_totals\n)\nSELECT agency, total_requests, running_total,\n        round(100 * running_total/all_requests, 1) AS running_pct\nFROM running\nORDER BY running_total;", "out": [" agency | total_requests | running_total | running_pct", "--------+----------------+---------------+-------------", " NYPD   |          48309 |         48309 |        44.8", " HPD    |          26131 |         74440 |        69.1", " DSNY   |           8315 |         82755 |        76.8", " DOT    |           6690 |         89445 |        83.0", " DEP    |           5291 |         94736 |        87.9", " DHS    |           3082 |         97818 |        90.7", " DOB    |           2982 |        100800 |        93.5", " DPR    |           2584 |        103384 |        95.9", " DOHMH  |           2507 |        105891 |        98.2", " TLC    |           1047 |        106938 |        99.2", " DCWP   |            638 |        107576 |        99.8", " OOS    |            114 |        107690 |        99.9", " EDC    |             94 |        107784 |       100.0", " OTI    |              9 |        107793 |       100.0", "(14 rows)"]}, {"query": "SELECT agency_name,\n    count(closed_date) AS closed_requests,\n    round(avg(extract(epoch from (closed_date-created_date))/3600), 1) as avg_hours\nFROM requests\nWHERE closed_date >= created_date\nGROUP BY agency_name\nORDER BY avg_hours DESC;", "out": ["                    agency_name                     | closed_requests | avg_hours", "----------------------------------------------------+-----------------+-----------", " Department of Consumer and Worker Protection       |             477 |     418.8", " Office of Technology and Innovation                |               9 |     303.5", " Office of the Sheriff                              |              32 |     275.3", " Department of Health and Mental Hygiene            |            1432 |     205.6", " Department of Parks and Recreation                 |            1286 |     203.1", " Department of Housing Preservation and Development |           20366 |     164.3", " Department of Transportation                       |            5880 |     142.1", " Department of Buildings                            |            2982 |     141.8", " Department of Environmental Protection             |            5027 |      92.8", " Taxi and Limousine Commission                      |             173 |      85.4", " Department of Sanitation                           |            8131 |      74.6", " Department of Homeless Services                    |            3082 |      13.9", " New York City Police Department                    |           48302 |       3.0", "(13 rows)"]}, {"query": "WITH borough_days AS (\n    SELECT borough, created_date::date as day, count(*) as total_requests\n    FROM requests\n    WHERE borough <> 'Unspecified'\n    GROUP BY borough, day\n),\nranked AS (\n    SELECT borough, day, total_requests,\n        ROW_NUMBER() OVER (PARTITION BY borough ORDER BY total_requests DESC) as place\n    FROM borough_days\n)\nSELECT borough, day, total_requests\nFROM ranked\nWHERE place = 1\nORDER BY total_requests DESC;", "out": ["    borough    |    day     | total_requests", "---------------+------------+----------------", " BROOKLYN      | 2026-11-09 |           4054", " QUEENS        | 2026-11-08 |           2984", " BRONX         | 2026-11-09 |           2779", " MANHATTAN     | 2026-11-09 |           2725", " STATEN ISLAND | 2026-11-04 |            438", "(5 rows)"]}, {"query": "WITH complaint_list AS (\n    SELECT agency_name, complaint_type, count(*) as total_requests,\n        round(avg(extract(epoch from(closed_date-created_date))/3600), 1) AS avg_close_hours\n    FROM requests\n    GROUP BY agency_name, complaint_type\n),\nranked AS (\n    SELECT agency_name, complaint_type, total_requests, avg_close_hours,\n        ROW_NUMBER() OVER (PARTITION BY agency_name ORDER BY total_requests DESC ) AS complaint_rank\n    FROM complaint_list\n)\nSELECT agency_name, complaint_type, total_requests, avg_close_hours\nFROM ranked\nWHERE complaint_rank = 1\nORDER BY total_requests DESC;", "out": ["                    agency_name                     |        complaint_type         | total_requests | avg_close_hours", "----------------------------------------------------+-------------------------------+----------------+-----------------", " New York City Police Department                    | Illegal Parking               |          19650 |             2.8", " Department of Housing Preservation and Development | HEAT/HOT WATER                |           9329 |            32.6", " Department of Environmental Protection             | Noise                         |           2232 |           112.4", " Department of Transportation                       | Street Condition              |           1902 |            84.4", " Department of Sanitation                           | Dirty Condition               |           1867 |            71.8", " Department of Homeless Services                    | Encampment                    |           1650 |             6.8", " Department of Buildings                            | General Construction/Plumbing |           1116 |           108.8", " Department of Health and Mental Hygiene            | Rodent                        |            839 |           271.9", " Department of Parks and Recreation                 | Maintenance or Facility       |            715 |           202.7", " Department of Consumer and Worker Protection       | Consumer Complaint            |            638 |           418.8", " Taxi and Limousine Commission                      | For Hire Vehicle Complaint    |            530 |           397.5", " Office of the Sheriff                              | Cannabis Retailer             |            114 |           275.3", " Economic Development Corporation                   | Noise - Helicopter            |             94 |", " Office of Technology and Innovation                | LinkNYC                       |              9 |           303.5", "(14 rows)"]}];
+const SQL_LABELS = ["Q1 Top agencies","Q2 Open backlog","Q3 By borough","Q4 Top complaints","Q5 Average per agency","Q6 Day-to-day change","Q7 Half of all requests","Q8 Time to close","Q9 Busiest day per borough","Q10 Top complaint per agency"];
+const W = [
+ {n:"01", name:"Expense tracker", short:"Expenses", s:"done", prompt:"$",
+  tags:["Python","argparse","JSON files","Error handling"],
+  one:"Tracks expenses from the terminal.",
+  note:"Now rebuilding it from memory, without notes.",
+  url:"https://github.com/AndrewOptimizes/expense-tracker#readme",
+  cmds:[
+   {b:"summary --month 2026-12", c:"python tracker.py summary --month 2026-12", o:["Summary for 2026-12","groceries : $12.50","movies : $25.00","books : $16.65","snacks : $3.25","soda : $0.33"]},
+   {b:"list", c:"python tracker.py list", o:LIST6, after:[...LIST6,"#7 2026-12-20 coffee $4.50 (latte)"]},
+   {b:"add 4.50 coffee 2026-12-20 --note latte", c:"python tracker.py add 4.50 coffee 2026-12-20 --note latte", o:["Added. You now have 7 expenses."], adds:true},
+   {b:"no arguments", c:"python tracker.py", o:["usage: tracker.py [-h] {add,list,delete,summary} ...","tracker.py: error: the following arguments are required: command"]}]},
+ {n:"02", name:"GitHub dashboard", short:"GitHub API", s:"done", prompt:"$",
+  tags:["REST APIs","Pagination","HTTP status codes","Secrets in .env"],
+  one:"Summarises any GitHub user's public repos.",
+  url:"https://github.com/AndrewOptimizes/github-dashboard#readme",
+  cmds:[
+   {b:"AndrewOptimizes", c:"python gh.py AndrewOptimizes", o:["AndrewOptimizes has 4 public repos and 0 followers.","Bio: None","Repos:","expense-tracker: 0 stars, Python","github-dashboard: 0 stars, Python","plate-diary: 0 stars, CSS","sql-analysis: 0 stars, None","Total stars: 0","Top languages:","  Python: 2","  CSS: 1"]},
+   {b:"octocat", c:"python gh.py octocat", o:["octocat has 8 public repos and 25864 followers.","Bio: None","Repos:","boysenberry-repo-1: 506 stars, None","git-consortium: 649 stars, None","hello-worId: 862 stars, None","Hello-World: 4188 stars, None","linguist: 802 stars, Ruby","octocat.github.io: 1240 stars, CSS","Spoon-Knife: 14381 stars, HTML","test-repo1: 523 stars, None","Total stars: 23151","Top languages:","  Ruby: 1","  CSS: 1","  HTML: 1"]},
+   {b:"no arguments", c:"python gh.py", o:["usage: gh.py [-h] username","gh.py: error: the following arguments are required: username"]}]},
+ {n:"03", name:"NYC 311 SQL analysis", short:"SQL", s:"done", prompt:"nyc311=#", cont:"nyc311-#",
+  tags:["PostgreSQL","JOINs","CTEs","Window functions","Written findings"],
+  one:"Ten questions answered from 107,793 city service requests.",
+  url:"https://github.com/AndrewOptimizes/sql-analysis#readme",
+  cmds:SQL.map((q, i) => ({b:SQL_LABELS[i], c:q.query, o:q.out}))},
+ {n:"04", name:"Data-cleaning pipeline", short:"Data cleaning", s:"next",
+  tags:["Planned"], one:"Turning a messy CSV into clean data."},
+ {n:"05", name:"Project 5", short:"Project 5", s:"todo"},
+ {n:"06", name:"Project 6", short:"Project 6", s:"todo"}
+];
+
+const word = {done:"On view", next:"In the studio", todo:"Forthcoming"};
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const mouse = matchMedia("(hover: hover) and (pointer: fine)").matches;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $ = id => document.getElementById(id);
+const strip = $("strip"), idx = $("idx"), label = $("label"), sec = $("termsec"), term = $("term"), pick = $("pick");
+
+strip.innerHTML = W.map(w => `<li class="${w.s}"><span class="bar"><i></i></span><span class="lw"><span class="lb">${esc(w.short)}</span></span></li>`).join("");
+idx.innerHTML = W.map((w, i) => w.s === "todo"
+ ? `<div class="row mute"><span class="n">${w.n}</span><span class="t">${esc(w.name)}</span><span class="s">${word[w.s]}</span><span></span></div>`
+ : `<button class="row" data-i="${i}"><span class="n">${w.n}</span><span class="t">${esc(w.name)}</span><span class="s">${word[w.s]}</span><span class="a" aria-hidden="true">→</span></button>`).join("");
+
+let pinned = 2, shown = -1, open = false;
+const T = W.map(() => ({log:[], typing:null, busy:false, added:false}));
+
+function lines(w, text) {
+ return text.split("\n").map((l, k) => `<span class="p">${esc(k && w.cont ? w.cont : w.prompt)}</span> ${esc(l)}`).join("\n");
+}
+function drawTerm() {
+ const w = W[shown], t = T[shown];
+ if (!w || !w.cmds) return;
+ const typing = t.typing === null ? `<span class="p">${esc(w.prompt)}</span> ` : lines(w, t.typing);
+ term.innerHTML = t.log.join("\n") + (t.log.length ? "\n" : "") + typing + `<span class="cur"></span>`;
+ term.scrollTop = term.scrollHeight;
+ pick.querySelectorAll("button").forEach(b => {
+  const c = w.cmds[+b.dataset.c];
+  b.disabled = t.busy || (c && c.adds && t.added);
+ });
+}
+function run(i, c) {
+ const w = W[i], t = T[i];
+ if (t.busy) return;
+ t.busy = true;
+ const out = c.after && t.added ? c.after : c.o;
+ const finish = () => {
+  t.log.push(lines(w, c.c)); t.typing = null;
+  if (c.adds) t.added = true;
+  let k = 0;
+  const step = () => {
+   if (k >= out.length) { t.busy = false; if (shown === i) drawTerm(); return; }
+   t.log.push(esc(out[k++])); if (shown === i) drawTerm();
+   calm ? step() : setTimeout(step, out.length > 12 ? 35 : 90);
+  };
+  step();
+ };
+ if (calm) { finish(); return; }
+ const per = Math.max(1, Math.ceil(c.c.length / 45));
+ let n = 0;
+ const type = () => {
+  n = Math.min(c.c.length, n + per); t.typing = c.c.slice(0, n);
+  if (shown === i) drawTerm();
+  n < c.c.length ? setTimeout(type, 28) : setTimeout(finish, 250);
+ };
+ type();
+}
+function clearTerm(i) { const t = T[i]; if (t.busy) return; t.log = []; t.added = false; drawTerm(); }
+
+function drawLabel(i) {
+ const w = W[i];
+ label.innerHTML = `
+  ${w.tags ? `<ul class="tags">${w.tags.map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}
+  <p class="one">${esc(w.one || "")}</p>
+  ${w.note ? `<p class="note">${esc(w.note)}</p>` : ""}
+  <div class="st"><span class="chip ${w.s}">${word[w.s]}</span>${w.url ? `<a href="${esc(w.url)}">Repo and README</a>` : "<small>No repo yet</small>"}</div>
+  ${w.cmds ? `<button class="tog" id="tog" aria-expanded="${open}" aria-controls="termsec">${open ? "Hide the terminal ▴" : "Try it in the terminal ▾"}</button>` : ""}`;
+ const tog = $("tog");
+ if (tog) tog.onclick = () => { open = !open; drawLabel(shown); drawSec(); };
+}
+function drawSec() {
+ const w = W[shown];
+ sec.hidden = !(open && w.cmds);
+ if (sec.hidden) return;
+ $("termtitle").textContent = w.name;
+ pick.innerHTML = w.cmds.map((c, k) => `<button data-c="${k}">${esc(c.b)}</button>`).join("") + `<button class="clr" data-clear="1">clear</button>`;
+ pick.querySelectorAll("button").forEach(b => b.onclick = () => b.dataset.clear ? clearTerm(shown) : run(shown, w.cmds[+b.dataset.c]));
+ drawTerm();
+ const t = T[shown];
+ if (!t.log.length && !t.busy) run(shown, w.cmds[0]);
+}
+function show(i) {
+ if (i === shown) return;
+ const swap = () => { shown = i; drawLabel(i); drawSec(); };
+ if (shown < 0 || calm || !document.startViewTransition || document.hidden) { swap(); return; }
+ document.startViewTransition(swap).ready.catch(() => {});
+}
+function mark() {
+ idx.querySelectorAll("button.row").forEach(b => {
+  const on = +b.dataset.i === pinned;
+  b.classList.toggle("on", on);
+  b.setAttribute("aria-pressed", on);
+  b.querySelector(".a").textContent = on ? "↓" : "→";
+ });
+}
+idx.querySelectorAll("button.row").forEach(b => {
+ const i = +b.dataset.i;
+ b.onclick = () => { pinned = i; mark(); show(i); };
+ if (mouse) {
+  b.onmouseenter = () => { b.classList.add("pv"); show(i); };
+  b.onmouseleave = () => { b.classList.remove("pv"); show(pinned); };
+ }
+});
+mark(); show(2);
+const fill = () => strip.querySelectorAll(".done .bar i").forEach(x => x.style.width = "100%");
+calm ? fill() : setTimeout(fill, 300);
+}
+</script>
+</body>
+</html>
